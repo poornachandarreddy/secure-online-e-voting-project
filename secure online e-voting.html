@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Online E-Voting System</title>
+
+<style>
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f2f2f2;
+    margin:0;
+}
+
+.container{
+    width:450px;
+    margin:40px auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+
+h2{
+    text-align:center;
+    color:#0d6efd;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#0d6efd;
+    color:white;
+    border:none;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#084298;
+}
+
+.page{
+    display:none;
+}
+
+.active{
+    display:block;
+}
+
+.success{
+    color:green;
+    font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div id="login" class="page active">
+<h2>Secure Online E-Voting</h2>
+
+<input type="text" placeholder="Email">
+<input type="password" placeholder="Password">
+
+<button onclick="dashboard()">Login</button>
+
+<br><br>
+
+<button onclick="registerPage()">New User? Register</button>
+
+</div>
+
+<!-- REGISTER -->
+<div id="register" class="page">
+
+<h2>Voter Registration</h2>
+
+<input placeholder="Name">
+<input placeholder="Aadhar Number">
+<input placeholder="Mobile Number">
+<input placeholder="Email">
+<input type="password" placeholder="Password">
+
+<button onclick="alert('Registration Successful');loginPage()">
+Register
+</button>
+
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="page">
+
+<h2>Welcome, Poornachandar</h2>
+
+<p>✔ Eligible to Vote</p>
+
+<h3>Student Council Election 2026</h3>
+
+<button onclick="votePage()">Cast Your Vote</button>
+
+</div>
+
+<!-- VOTING -->
+<div id="vote" class="page">
+
+<h2>Cast Your Vote</h2>
+
+<input type="radio" name="vote"> Rahul<br><br>
+<input type="radio" name="vote"> Priya<br><br>
+<input type="radio" name="vote"> Kiran<br><br>
+
+<button onclick="submitVote()">Submit Vote</button>
+
+</div>
+
+<!-- SUCCESS -->
+<div id="success" class="page">
+
+<h2 class="success">✔ Vote Submitted Successfully</h2>
+
+<p><b>Transaction Hash</b></p>
+
+<p>0x7d83af4b9cde2e98fd45aa78965ab89</p>
+
+<p class="success">Vote Stored on Blockchain</p>
+
+<button onclick="adminPage()">Admin Panel</button>
+
+</div>
+
+<!-- ADMIN -->
+<div id="admin" class="page">
+
+<h2>Admin Dashboard</h2>
+
+<p>Total Voters : 500</p>
+<p>Votes Cast : 468</p>
+<p>Pending : 32</p>
+
+<button onclick="resultPage()">View Results</button>
+
+</div>
+
+<!-- RESULT -->
+<div id="result" class="page">
+
+<h2>Election Results</h2>
+
+<p>Rahul : 180 Votes</p>
+
+<p>Priya : 205 Votes 🏆 Winner</p>
+
+<p>Kiran : 83 Votes</p>
+
+<h3 class="success">Blockchain Verification Successful ✔</h3>
+
+</div>
+
+</div>
+
+<script>
+
+function hideAll(){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+}
+
+function loginPage(){
+hideAll();
+document.getElementById("login").classList.add("active");
+}
+
+function registerPage(){
+hideAll();
+document.getElementById("register").classList.add("active");
+}
+
+function dashboard(){
+hideAll();
+document.getElementById("dashboard").classList.add("active");
+}
+
+function votePage(){
+hideAll();
+document.getElementById("vote").classList.add("active");
+}
+
+function submitVote(){
+hideAll();
+document.getElementById("success").classList.add("active");
+}
+
+function adminPage(){
+hideAll();
+document.getElementById("admin").classList.add("active");
+}
+
+function resultPage(){
+hideAll();
+document.getElementById("result").classList.add("active");
+}
+
+</script>
+
+</body>
+</html>
